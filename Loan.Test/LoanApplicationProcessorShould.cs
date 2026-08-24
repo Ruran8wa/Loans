@@ -31,7 +31,10 @@ public class LoanApplicationProcessorShould
         var application = new LoanApplication(42, product, amount, "Sarah", 25, "133 Pluralsight Drive, Drapper, Utah", 69_999);
         
         var mockIdentityVerifier = new Mock<IIdentityVerifier>();
+        mockIdentityVerifier.Setup(x => x.Validate("Sarah", 25, "133 Pluralsight Drive, Drapper, Utah")).Returns(true);
+        
         var mockCreditScorer = new Mock<ICreditScorer>();
+        mockCreditScorer.Setup(x => x.ScoreResult.ScoreValue.Score).Returns(300);
         
         var sut = new LoanApplicationProcessor(mockIdentityVerifier.Object, mockCreditScorer.Object);
         

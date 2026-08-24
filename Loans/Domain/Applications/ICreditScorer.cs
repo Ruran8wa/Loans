@@ -5,5 +5,7 @@
         int Score { get; }
 
         void CalculateScore(string applicantName, string applicantAddress);
+        
+        ScoreResult ScoreResult { get; }
     }
 }
